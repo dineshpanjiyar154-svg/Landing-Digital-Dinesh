@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { markLeadSent, sendLead, validateLead, type Lead, type LeadErrors } from "@/lib/lead";
-import { ctaText } from "@/lib/site";
+import { ctaText, getWhatsappLink } from "@/lib/site";
 import { ctaStyle } from "./CTAButton";
 import { FormField } from "./FormField";
 import { Horizon } from "./Horizon";
@@ -34,6 +34,7 @@ export function CTAForm() {
   const [errors, setErrors] = useState<LeadErrors>({});
   const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [sendError, setSendError] = useState("");
+  const [whatsapp, setWhatsapp] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,8 +57,8 @@ export function CTAForm() {
 
     sending.current = true;
     setStatus("sending");
-    const honeypot = String(new FormData(form).get("_honey") ?? "");
-    const result = await sendLead(lead, honeypot);
+    const botcheck = String(new FormData(form).get("botcheck") ?? "");
+    const result = await sendLead(lead, botcheck);
 
     if (result.ok) {
       markLeadSent();
@@ -67,6 +68,11 @@ export function CTAForm() {
     sending.current = false;
     setStatus("idle");
     setSendError(result.error);
+    setWhatsapp(
+      getWhatsappLink(
+        `Hi, I'm ${lead.fullName} from ${lead.businessName}. I'd like to book the Free Digital Marketing Consultation.`,
+      ),
+    );
   }
 
   /** Clears a field's error as soon as the visitor fixes it. */
@@ -110,8 +116,8 @@ export function CTAForm() {
           <FormField label="Website or Facebook URL" name="url" inputMode="url" placeholder="Website or Facebook link" autoComplete="url" wide />
           <FormField label="Anything You Want to Say" name="message" placeholder="What is your biggest problem with getting customers?" multiline wide />
 
-          {/* Hidden from people. Bots that fill it in are ignored by FormSubmit. */}
-          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+          {/* Hidden from people. Bots that fill it in are rejected by Web3Forms. */}
+          <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
           <div className="sm:col-span-2">
             <button type="submit" disabled={status === "sending"} className={`${ctaStyle} w-full`}>
@@ -120,6 +126,16 @@ export function CTAForm() {
             <p role="alert" className="text-center text-base font-medium text-brand not-empty:mt-4">
               {sendError}
             </p>
+            {sendError && whatsapp && (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex min-h-15 items-center justify-center rounded-full bg-whatsapp px-4 py-4 text-lg font-bold text-ink hover:brightness-95"
+              >
+                Message Us on WhatsApp
+              </a>
+            )}
             <p className="mt-4 text-center text-base">We respect your privacy. No spam.</p>
           </div>
         </form>

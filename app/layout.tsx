@@ -6,10 +6,7 @@ import "./globals.css";
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://consultation.dineshpanjiyar.com.np";
 
 const title = `Free 30-Minute AI Digital Marketing Consultation | ${brand}`;
 const description =

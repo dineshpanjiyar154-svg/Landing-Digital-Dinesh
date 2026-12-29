@@ -4,10 +4,10 @@
  */
 export const settings = {
   /**
-   * Where leads are sent: your email, or (better) the random string that
-   * FormSubmit gives you after activation, which keeps your email private.
+   * The access key from web3forms.com. Leads go to the email address the key
+   * was created with. The key is made to be public, so it is safe in this file.
    */
-  formSubmitId: "info@dineshpanjiyar.com.np",
+  web3FormsKey: "",
   /** Country code and number, e.g. "977XXXXXXXXXX" */
   whatsappNumber: "+971521082906",
   /**
@@ -23,10 +23,10 @@ export const ctaText = "Book Free Consultation";
 export const whatsappMessage =
   "Hi, I just submitted the form for the Free Digital Marketing Consultation. I'd like to know the next steps.";
 
-export function getWhatsappLink(): string | null {
+export function getWhatsappLink(message = whatsappMessage): string | null {
   const digits = settings.whatsappNumber.replace(/\D/g, "");
   if (!digits) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(whatsappMessage)}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 /** Supports public links, unlisted links (vimeo.com/id/hash) and player links. */

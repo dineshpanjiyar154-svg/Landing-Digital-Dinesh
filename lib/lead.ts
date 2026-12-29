@@ -1,4 +1,4 @@
-import { settings } from "./site";
+import { brand, settings } from "./site";
 
 export type Lead = {
   fullName: string;
@@ -32,47 +32,41 @@ export function validateLead(lead: Lead): LeadErrors {
 
 export type SendResult = { ok: true } | { ok: false; error: string };
 
-/** Sends the lead by email. Returns ok only when FormSubmit confirms it. */
-export async function sendLead(lead: Lead, honeypot: string): Promise<SendResult> {
-  if (!settings.formSubmitId) {
+/** Sends the lead by email. Returns ok only when Web3Forms confirms it. */
+export async function sendLead(lead: Lead, botcheck: string): Promise<SendResult> {
+  if (!settings.web3FormsKey) {
     return {
       ok: false,
       error: "This form isn't connected yet, so your details were not sent.",
     };
   }
 
+  const body = new FormData();
+  body.set("access_key", settings.web3FormsKey);
+  body.set("subject", `New consultation request: ${lead.businessName}`);
+  body.set("from_name", brand);
+  if (botcheck) body.set("botcheck", botcheck);
+  body.set("Full Name", lead.fullName);
+  body.set("email", lead.email);
+  body.set("WhatsApp Number", lead.whatsapp);
+  body.set("Business Name", lead.businessName);
+  body.set("Website or Facebook URL", lead.url || "Not provided");
+  body.set("Anything You Want to Say", lead.message || "Not provided");
+
   try {
-    const response = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(settings.formSubmitId)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `New consultation request: ${lead.businessName}`,
-          _template: "table",
-          _honey: honeypot,
-          "Full Name": lead.fullName,
-          email: lead.email,
-          "WhatsApp Number": lead.whatsapp,
-          "Business Name": lead.businessName,
-          "Website or Facebook URL": lead.url || "Not provided",
-          "Anything You Want to Say": lead.message || "Not provided",
-        }),
-        signal: AbortSignal.timeout(20_000),
-      },
-    );
-    const data: { success?: string | boolean; message?: string } = await response.json();
-    if (response.ok && String(data.success) === "true") return { ok: true };
-    console.error("FormSubmit did not accept the lead:", data.message ?? response.status);
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(20_000),
+    });
+    const data: { success?: boolean; message?: string } = await response.json();
+    if (response.ok && data.success === true) return { ok: true };
+    console.error("Web3Forms did not accept the lead:", data.message ?? response.status);
   } catch (error) {
-    console.error("Could not reach FormSubmit:", error);
+    console.error("Could not reach Web3Forms:", error);
   }
 
-  return {
-    ok: false,
-    error:
-      "We couldn't confirm that your details were sent. Check your connection and try again.",
-  };
+  return { ok: false, error: "We couldn't confirm that your details were sent. Please try again." };
 }
 
 /**

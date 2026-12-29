@@ -8,18 +8,17 @@ The settings are in `lib/site.ts`:
 
 | Setting | Status |
 |---|---|
-| `formSubmitId` | Set to your email address |
+| `web3FormsKey` | Your access key from web3forms.com |
 | `whatsappNumber` | Set |
 | `vimeoUrl` | Empty, so the Thank You page plays the temporary video (`public/next-steps.mp4`). Paste your Vimeo link here and it takes over |
 
-Then activate the form:
+Then connect the form:
 
-1. Publish the site and submit the form once. An error is expected this first time.
-2. Open the activation email from FormSubmit and click the link.
-3. FormSubmit gives you a random string. Put it in `formSubmitId` instead of your email, so your email isn't visible in the site's code. Publish again.
-4. Submit another test and check that the lead reaches your inbox (look in spam too).
+1. Enter the email address that should receive leads at https://web3forms.com. Web3Forms emails you an access key.
+2. Put the key in `web3FormsKey` and publish the site.
+3. Submit a test on the live site and check that the lead reaches your inbox (look in spam too).
 
-Until the form is activated, visitors see an error and leads are not delivered. Do not run ads before step 4 works.
+Until the key is set, visitors see an error with a WhatsApp button, and leads are not emailed. Do not run ads before step 3 works.
 
 ## Run it on your computer
 
@@ -40,7 +39,7 @@ Open http://localhost:3000.
 1. Put this folder in a GitHub repository.
 2. In Vercel, choose **Add New > Project** and import the repository. Keep the default settings.
 3. Click **Deploy**.
-4. If you use your own domain, add the environment variable `NEXT_PUBLIC_SITE_URL` (for example `https://yourdomain.com`) and redeploy, so shared links show the right preview.
+4. The site address is set in `app/layout.tsx`. If it changes, set the environment variable `NEXT_PUBLIC_SITE_URL` and redeploy, so shared links show the right preview.
 
 ## Where to change things
 
