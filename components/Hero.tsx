@@ -8,7 +8,7 @@ const facts = ["Free", "30 minutes", "One-to-one"];
 
 export function Hero() {
   return (
-    <section className="bg-[radial-gradient(75%_55%_at_50%_100%,rgb(216_0_0/0.17),transparent)] text-center">
+    <section className="bg-[radial-gradient(75%_55%_at_50%_100%,rgb(204_31_31/0.07),transparent)] text-center">
       <div className="px-5 pt-2 pb-12 sm:pt-4 short:pt-1">
         <LostChat />
         <h1 className="mx-auto mt-5 max-w-5xl font-bold short:mt-0">

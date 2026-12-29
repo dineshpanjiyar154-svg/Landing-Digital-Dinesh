@@ -56,7 +56,7 @@ export function NextStepsVideo() {
             }}
             className="group absolute inset-0 cursor-pointer focus-visible:-outline-offset-4"
           >
-            <span className="absolute top-[76%] left-1/2 flex size-16 -translate-1/2 items-center justify-center rounded-full bg-white text-brand transition-transform duration-300 group-hover:scale-110 sm:size-20">
+            <span className="absolute top-[76%] left-1/2 flex size-16 -translate-1/2 items-center justify-center rounded-full bg-brand text-white transition-transform duration-300 group-hover:scale-110 sm:size-20">
               <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-1 size-7 fill-current sm:size-9">
                 <path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z" />
               </svg>

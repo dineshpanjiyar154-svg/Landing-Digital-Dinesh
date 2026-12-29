@@ -83,15 +83,15 @@ export function CTAForm() {
       <Horizon />
       <section
         id="book"
-        className="bg-ink bg-[radial-gradient(60%_50%_at_50%_55%,rgb(216_0_0/0.24),transparent)] px-5 pt-8 pb-20 sm:pt-12 sm:pb-24 short:pt-3"
+        className="bg-blush px-5 pt-8 pb-20 sm:pt-12 sm:pb-24 short:pt-3"
       >
-        <h2 className="text-center text-[clamp(2.25rem,8vw,4rem)] leading-none font-extrabold tracking-[-0.025em] text-white short:text-3xl">
-          Book the <span className="text-ember">Call</span>
+        <h2 className="text-center text-[clamp(2.25rem,8vw,4rem)] leading-none font-extrabold tracking-[-0.025em] text-ink short:text-3xl">
+          Book the <span className="text-brand">Call</span>
         </h2>
-        <ul className="mx-auto mt-5 flex w-fit flex-col gap-2 font-medium text-white lg:flex-row lg:gap-7 short:mt-2 short:gap-0">
+        <ul className="mx-auto mt-5 flex w-fit flex-col gap-2 font-medium text-ink lg:flex-row lg:gap-7 short:mt-2 short:gap-0">
           {included.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <Tick className="stroke-ember" />
+              <Tick />
               {item}
             </li>
           ))}
@@ -101,7 +101,7 @@ export function CTAForm() {
           noValidate
           onSubmit={handleSubmit}
           onInput={handleInput}
-          className="mx-auto mt-8 grid max-w-2xl gap-5 overflow-hidden rounded-3xl border-t-6 border-brand bg-white p-5 shadow-[0_16px_70px_-16px_rgb(216_0_0/0.5)] sm:mt-12 sm:gap-x-6 sm:gap-y-7 sm:grid-cols-2 sm:p-10 short:mt-3 short:p-5"
+          className="mx-auto mt-8 grid max-w-2xl gap-5 overflow-hidden rounded-3xl border-t-4 border-brand bg-white p-5 shadow-[0_20px_60px_-24px_rgb(204_31_31/0.28)] sm:mt-12 sm:gap-x-6 sm:gap-y-7 sm:grid-cols-2 sm:p-10 short:mt-3 short:p-5"
         >
           <FormField label="Full Name" name="fullName" placeholder="Your full name" autoComplete="name" required error={errors.fullName} />
           <FormField label="Active Email" name="email" type="email" placeholder="name@example.com" autoComplete="email" required error={errors.email} />

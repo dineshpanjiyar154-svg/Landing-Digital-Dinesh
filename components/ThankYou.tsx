@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { wasLeadSent } from "@/lib/lead";
 import { getWhatsappLink } from "@/lib/site";
+import { BlackBar } from "./BlackBar";
 import { CTAButton } from "./CTAButton";
 import { Horizon } from "./Horizon";
 import { NextStepsVideo } from "./NextStepsVideo";
@@ -30,7 +31,7 @@ export function ThankYou() {
   }
 
   return (
-    <section className="flex flex-1 flex-col bg-[radial-gradient(75%_55%_at_50%_100%,rgb(216_0_0/0.17),transparent)] text-center">
+    <section className="flex flex-1 flex-col bg-[radial-gradient(75%_55%_at_50%_100%,rgb(204_31_31/0.07),transparent)] text-center">
       <div className="px-5 pt-8 pb-24 sm:pt-6">
         <h1 className="text-[clamp(2.4rem,11vw,6rem)] leading-none font-extrabold tracking-[-0.03em]">
           <span className="relative inline-block pb-[0.24em]">
@@ -68,7 +69,8 @@ export function ThankYou() {
       </div>
       <div className="mt-auto">
         <Horizon />
-        <div className="h-20 bg-ink" />
+        <div className="h-12 bg-blush" />
+        <BlackBar />
       </div>
     </section>
   );

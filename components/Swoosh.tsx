@@ -12,9 +12,9 @@ export function Swoosh({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id={id}>
-          <stop offset="0.15" stopColor="#0c0c0c" />
-          <stop offset="0.6" stopColor="#d80000" />
-          <stop offset="1" stopColor="#f00000" />
+          <stop offset="0.15" stopColor="#1f1b1b" />
+          <stop offset="0.6" stopColor="#cc1f1f" />
+          <stop offset="1" stopColor="#dc3a3a" />
         </linearGradient>
       </defs>
       <path d="M0 40C150 4 420-14 600 37 420 4 170 14 0 40Z" fill={`url(#${id})`} />
